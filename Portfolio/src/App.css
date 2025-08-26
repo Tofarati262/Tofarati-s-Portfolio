@@ -1,0 +1,86 @@
+#root {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  justify-content: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.Tofarati {
+  display: block;
+  margin: 50px auto;   /* centers horizontally */
+  max-width: 100%;  /* ✅ fits inside screen */
+  height: auto;     /* keeps proportions */
+  border-radius: 8px; /* optional: rounded edges */
+}
+
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.Navbar {
+  display: flex;
+  justify-content: center; /* centers all items horizontally */
+  gap: 100px;              /* adds space between items */
+  margin-top: 20px;       /* pushes Navbar down */
+}
+
+.icon1{
+  font-size: 32px;  /* make icons bigger */
+  transition: font-size 0.3s ease;  /* smooth change */
+}
+
+.icon1:hover{
+  font-size: 40px;  /* make icons bigger */
+}
+
+.icon2{
+  font-size: 32px;  /* make icons bigger */
+  transition: font-size 0.3s ease;  /* smooth change */
+}
+
+.icon2:hover{
+  font-size: 40px;  /* make icons bigger */
+}
+
+.icon3{
+  font-size: 32px;  /* make icons bigger */
+  transition: font-size 0.3s ease;  /* smooth change */
+}
+
+.icon3:hover{
+  font-size: 40px;  /* make icons bigger */
+}
