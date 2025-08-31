@@ -4,6 +4,8 @@ import './App.css'
 import { FaTools } from "react-icons/fa";
 import { BiSolidPhoneCall } from "react-icons/bi";
 import { FaPerson } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
 
 import ESP32 from './assets/Project Thumbnails/ESP32.png'
 import Fligthplotter from './assets/Project Thumbnails/FlightPlotter.png'
@@ -11,10 +13,10 @@ import Easysketch from './assets/Project Thumbnails/EasySketch.png'
 import drillguide from './assets/Project Thumbnails/drillguide.png'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedIcon, setSelectedIcon] = useState("home");
 
   useEffect(() => {
-    document.title = "Tofarati Olofin"; // ✅ tab name
+    document.title = "Tofarati Olofin"; 
   }, []);
 
   const projects = [
@@ -45,20 +47,26 @@ function App() {
   ];
 
   return (
-    <>
-      <div>
-        <h1>Tofarati Olofin</h1>
-        <img src={Tofarati} className='Tofarati' alt="Tofarati's photo" />
+    <div>
+      {/* Show homepage only if no icon is selected */}
+      {selectedIcon === "home" && (
+        <>
+          <h1>Tofarati Olofin</h1>
+          <img src={Tofarati} className='Tofarati' alt="Tofarati's photo" />
 
-        {/* Navbar icons */}
-        <div className='Navbar'>
-          <FaTools className='icon1'/>
-          <BiSolidPhoneCall className='icon2'/>
-          <FaPerson className='icon3'/>
-        </div>
+          {/* Navbar */}
+          <div className='Navbar'>
+            <FaTools className='icon1' onClick={() => setSelectedIcon("tools")}/>
+            <BiSolidPhoneCall className='icon2' onClick={() => setSelectedIcon("contact")}/>
+            <FaPerson className='icon3' onClick={() => setSelectedIcon("about")}/>
+          </div>
+        </>
+      )}
 
-        {/* Projects Section */}
+      {/* Projects Page */}
+      {selectedIcon === "tools" && (
         <section className='projects-section'>
+          <h2>Projects</h2>
           <div className='projects-grid'>
             {projects.map((project, index) => (
               <div className='project-card' key={index}>
@@ -71,9 +79,40 @@ function App() {
               </div>
             ))}
           </div>
+          <button onClick={() => setSelectedIcon("home")} className="back-button">← Back</button>
         </section>
-      </div>
-    </>
+      )}
+
+      {/* Contact Page */}
+      {selectedIcon === "contact" && (
+        <section className='contact-section'>
+          <h2>Contact Me</h2>
+          <div className="social-icons">
+           <a href="https://github.com/Tofarati262" target="_blank" rel="noopener noreferrer">
+           <FaGithub size={30} />
+          </a>
+          <a href="http://linkedin.com/in/tofaratiolofin/" target="_blank" rel="noopener noreferrer">
+          <FaLinkedin size={30} />
+          </a>
+          </div>
+          <button onClick={() => setSelectedIcon("home")} className="back-button">← Back</button>
+        </section>
+      )}
+
+      {/* About Page */}
+      {selectedIcon === "about" && (
+        <section className='about-section'>
+          <h2>About Me</h2>
+          <p>
+            I’m a third-year Mechanical Engineering and Computer Science student at the University of Ottawa. 
+            I love working at the intersection of hardware and software. Whether that’s designing parts in SolidWorks 
+            and programming in C++, Python, or JavaScript. I enjoy solving tough problems, building cool projects, 
+            and learning something new along the way.
+          </p>
+          <button onClick={() => setSelectedIcon("home")} className="back-button">← Back</button>
+        </section>
+      )}
+    </div>
   )
 }
 
