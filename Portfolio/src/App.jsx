@@ -23,20 +23,20 @@ function App() {
     {
       title: "ESP32 Scientific Calculator",
       image: ESP32,
-      description: "IoT project with ESP32 for embedded systems.",
-      link: "#"
+      description: "IoT calculator project with ESP32 for embedded systems.",
+      link: "https://github.com/Tofarati262/ESP32-C6-CALCULATOR-PROTOTYPE-2"
     },
     {
       title: "Flight Plotter",
       image: Fligthplotter,
       description: "A tool for visualizing drone flight paths.",
-      link: "#"
+      link: "https://github.com/Tofarati262/Flight_Path_Plotter"
     },
     {
       title: "EasySketch",
       image: Easysketch,
       description: "Educational prototyping and sketching kit.",
-      link: "#"
+      link: "https://github.com/Tofarati262/REMOTE-CONTROLLED-DRAWING-TOOL"
     },
     {
       title: "Adjustable Drill Guide",
@@ -56,48 +56,48 @@ function App() {
 
           {/* Navbar */}
           <div className='Navbar'>
-            <FaTools className='icon1' onClick={() => setSelectedIcon("tools")}/>
-            <BiSolidPhoneCall className='icon2' onClick={() => setSelectedIcon("contact")}/>
+            <FaTools className='icon1' onClick={() => window.scrollTo({
+              top: document.body.scrollHeight / 4,
+              behavior: 'smooth'
+            })
+            }/>
+            <BiSolidPhoneCall className='icon2' onClick={() => window.scrollTo({
+              top: document.body.scrollHeight,
+              behavior: 'smooth'
+            })}/>
             <FaPerson className='icon3' onClick={() => setSelectedIcon("about")}/>
           </div>
+
+          <section className='projects-section'>
+            <div className='projects-grid'>
+              {projects.map((project, index) => (
+                <div className='project-card' key={index}>
+                  <img src={project.image} alt={project.title} className='project-image'/>
+                  <div className='project-content'>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <a href={project.link} className='project-link'>View Project →</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className='contact-section'>
+          <div className="social-icons">
+           <a href="https://github.com/Tofarati262" target="_blank" rel="noopener noreferrer">
+           <FaGithub size={60} />
+          </a>
+          <a href="http://linkedin.com/in/tofaratiolofin/" target="_blank" rel="noopener noreferrer">
+          <FaLinkedin size={60} />
+          </a>
+          </div>
+        </section>
         </>
       )}
 
-      {/* Projects Page */}
-      {selectedIcon === "tools" && (
-        <section className='projects-section'>
-          <h2>Projects</h2>
-          <div className='projects-grid'>
-            {projects.map((project, index) => (
-              <div className='project-card' key={index}>
-                <img src={project.image} alt={project.title} className='project-image'/>
-                <div className='project-content'>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <a href={project.link} className='project-link'>View Project →</a>
-                </div>
-              </div>
-            ))}
-          </div>
-          <button onClick={() => setSelectedIcon("home")} className="back-button">← Back</button>
-        </section>
-      )}
 
-      {/* Contact Page */}
-      {selectedIcon === "contact" && (
-        <section className='contact-section'>
-          <h2>Contact Me</h2>
-          <div className="social-icons">
-           <a href="https://github.com/Tofarati262" target="_blank" rel="noopener noreferrer">
-           <FaGithub size={30} />
-          </a>
-          <a href="http://linkedin.com/in/tofaratiolofin/" target="_blank" rel="noopener noreferrer">
-          <FaLinkedin size={30} />
-          </a>
-          </div>
-          <button onClick={() => setSelectedIcon("home")} className="back-button">← Back</button>
-        </section>
-      )}
+
 
       {/* About Page */}
       {selectedIcon === "about" && (
