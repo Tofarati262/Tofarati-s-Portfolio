@@ -102,7 +102,7 @@ function App() {
       {/* About Page */}
       {selectedIcon === "about" && (
         <section className='about-section'>
-          <h2>About Me</h2>
+          <h1>About Me</h1>
            <img src={Tofarati} className='Tofarati' alt="Tofarati's photo" />
           <p>
             I’m a third-year Mechanical Engineering and Computer Science student at the University of Ottawa. 
