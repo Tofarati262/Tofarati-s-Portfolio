@@ -42,7 +42,7 @@ function App() {
       title: "Adjustable Drill Guide",
       image: drillguide,
       description: "Mechanical fixture for precision drilling.",
-      link: "#"
+      link: "https://github.com/Tofarati262/Adjustable-Drill-Guide"
     }
   ];
 
@@ -103,6 +103,7 @@ function App() {
       {selectedIcon === "about" && (
         <section className='about-section'>
           <h2>About Me</h2>
+           <img src={Tofarati} className='Tofarati' alt="Tofarati's photo" />
           <p>
             I’m a third-year Mechanical Engineering and Computer Science student at the University of Ottawa. 
             I love working at the intersection of hardware and software. Whether that’s designing parts in SolidWorks 
