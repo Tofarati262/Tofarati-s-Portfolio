@@ -1,184 +1,294 @@
-#root {
-  max-width: 400px;
+/* One canvas for every page. --u is one canvas unit. */
+.frame {
+  container-type: inline-size;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  justify-content: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.canvas {
+  --u: calc(100cqw / 1228);
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.canvas h1,
+.canvas h2,
+.canvas p {
+  margin: 0;
+  font-weight: 400;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.canvas h2 {
+  font-size: inherit;
 }
 
-.Tofarati {
-  display: block;
-  margin: 50px auto;   /* centers horizontally */
-  max-width: 100%;  /* ✅ fits inside screen */
-  height: auto;     /* keeps proportions */
-  border-radius: 8px; /* optional: rounded edges */
-}
-
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-
-.Navbar {
-  display: flex;
-  justify-content: center; /* centers all items horizontally */
-  gap: 100px;              /* adds space between items */
-  margin-top: 20px;       /* pushes Navbar down */
-}
-
-.icon1{
-  font-size: 32px;  /* make icons bigger */
-  transition: font-size 0.3s ease;  /* smooth change */
-}
-
-.icon1:hover{
-  font-size: 40px;  /* make icons bigger */
-}
-
-.icon2{
-  font-size: 32px;  /* make icons bigger */
-  transition: font-size 0.3s ease;  /* smooth change */
-}
-
-.icon2:hover{
-  font-size: 40px;  /* make icons bigger */
-}
-
-.icon3{
-  font-size: 32px;  /* make icons bigger */
-  transition: font-size 0.3s ease;  /* smooth change */
-}
-
-.icon3:hover{
-  font-size: 40px;  /* make icons bigger */
-}
-
-.projects-section {
-  margin: 10px auto;
-  padding: 60px 10px;
-  text-align: center;
-}
-
-
-.projects-grid {
+.text {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+  gap: calc(var(--line) * 1em);
 }
 
-@media (min-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr 1fr; /* 2 columns on desktop */
-  }
+.text.centered {
+  text-align: center;
 }
 
-.project-card {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-.project-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.project-content {
-  padding: 16px;
-  text-align: left;
-}
-
-.project-content h3 {
-  font-size: 1.25rem;
-  margin: 0 0 10px;
-}
-
-.project-content p {
-  font-size: 0.95rem;
-  color: #555;
-  margin-bottom: 12px;
-}
-
-.project-link {
-  text-decoration: none;
-  font-weight: bold;
-  color: #007bff;
-}
-
-.project-link:hover {
-  text-decoration: underline;
-}
-
-.back-button {
-  margin: 50px auto;
-  padding: 8px 16px;
-  font-size: 16px;
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  background-color: #f0f0f0;
-  transition: background 0.2s ease;
+.picture {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.back-button:hover {
-  background-color: #000000;
+.picture img {
+  width: 100%;
+  /* Some pictures overlap; this keeps their white backgrounds see-through. */
+  mix-blend-mode: multiply;
 }
 
-.social-icons {
+.folder {
+  background: center / 100% 100% no-repeat;
+}
+
+.folder-red {
   display: flex;
-  gap: 15px;
+  flex-direction: column;
+}
+
+.folder-blue {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 20px;
 }
 
-.social-icons a {
-  color: #000; /* default black */
-  transition: color 0.3s ease;
+.tile img,
+.icon img,
+.folder {
+  transition: transform 0.15s ease;
 }
 
-.social-icons a:hover {
-  color: #0077b5; /* LinkedIn blue or GitHub accent */
+.tile:hover img,
+.icon:hover img {
+  transform: scale(1.03);
+}
+
+/* About page, in the system font its design uses */
+html:has(.about) {
+  background: #f5f5f7;
+}
+
+.about {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: rgba(5, 5, 5, 0.87);
+  text-align: center;
+}
+
+.canvas.about h1 {
+  font-weight: 700;
+}
+
+.back {
+  border-radius: 8px;
+  background: #ececee;
+}
+
+/* Desktop: everything sits exactly where the mockups put it. */
+@media (min-width: 900px) {
+  .canvas {
+    position: relative;
+    height: calc(823 * var(--u));
+    line-height: 1.21;
+  }
+
+  .at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    font-size: calc(var(--size) * var(--u));
+    line-height: var(--line, 1.21);
+  }
+
+  .hero h1 {
+    font-size: inherit;
+  }
+
+  .canvas .label {
+    position: relative;
+    left: calc(var(--shift) * var(--u));
+    margin-top: calc(var(--gap) * var(--u));
+    white-space: nowrap;
+  }
+
+  .canvas .above .label {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin: 0 0 calc(var(--gap) * var(--u));
+    transform: translateX(calc(-50% + var(--shift) * var(--u)));
+  }
+
+  .folder {
+    width: calc(67.6 * var(--u));
+    height: calc(61.3 * var(--u));
+    font-size: calc(12.3 * var(--u));
+  }
+
+  .folder-red a {
+    padding-left: calc(5.5 * var(--u));
+  }
+
+  .folder-red a:first-child {
+    padding-top: calc(12.3 * var(--u));
+  }
+
+  .folder-red a:last-child {
+    flex: 1;
+  }
+
+  .folder-blue {
+    height: calc(57.3 * var(--u));
+    padding-top: calc(7.5 * var(--u));
+    padding-right: calc(8 * var(--u));
+    white-space: nowrap;
+  }
+
+  .about .text {
+    line-height: 1.5;
+  }
+
+  .back {
+    padding: calc(6 * var(--u)) 0;
+    font-size: calc(11.55 * var(--u));
+  }
+}
+
+/* Phones and small tablets: the same items, stacked. */
+@media (max-width: 899px) {
+  .canvas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px 14px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 16px 56px;
+    font-size: 15px;
+  }
+
+  .at {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  .canvas .title {
+    flex: 1 1 0;
+    font-size: 20px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .canvas h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .picture {
+    gap: 12px;
+    text-align: center;
+  }
+
+  .picture img {
+    width: auto;
+    max-height: 460px;
+  }
+
+  .label {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .icon {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .icon .label {
+    font-size: 14px;
+  }
+
+  .icon img {
+    height: 44px;
+  }
+
+  .tile .label {
+    font-size: 14px;
+  }
+
+  .tile img {
+    max-width: min(100%, 300px);
+    max-height: 190px;
+  }
+
+  .folder {
+    flex: none;
+    width: 80px;
+    height: 73px;
+    font-size: 13px;
+    line-height: 24px;
+  }
+
+  .folder-red {
+    padding: 13px 0 0 7px;
+  }
+
+  .folder-blue {
+    height: 69px;
+    padding-top: 9px;
+  }
+
+  .home {
+    justify-content: space-between;
+    gap: 48px 8px;
+  }
+
+  .hero {
+    flex: 1 1 0;
+    padding-top: 24px;
+  }
+
+  .hero img {
+    width: 116px;
+  }
+
+  .canvas .hero .label {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .about {
+    flex-direction: column;
+    align-items: center;
+    max-width: 380px;
+  }
+
+  .about .at {
+    flex: none;
+  }
+
+  .about img {
+    width: 150px;
+  }
+
+  .back {
+    padding: 8px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile img,
+  .icon img {
+    transition: none;
+  }
+
+  .tile:hover img,
+  .icon:hover img {
+    transform: none;
+  }
 }
