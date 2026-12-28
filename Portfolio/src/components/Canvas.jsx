@@ -15,10 +15,10 @@ const place = ({ x, y, w, size, line = 1.21, gap, shift }) => ({
   '--shift': shift,
 })
 
-export function Canvas({ className = '', children }) {
+export function Canvas({ ref, className = '', children }) {
   return (
     <div className="frame">
-      <main className={`canvas ${className}`}>{children}</main>
+      <main ref={ref} className={`canvas ${className}`}>{children}</main>
     </div>
   )
 }

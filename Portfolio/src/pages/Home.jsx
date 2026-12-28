@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Canvas, PictureLink } from '../components/Canvas'
+import { useRandomBounce } from '../components/useRandomBounce'
 import { image } from '../data/images'
 import { projects } from '../data/projects'
 
@@ -14,8 +16,11 @@ const spots = [
 ]
 
 export default function Home() {
+  const canvas = useRef(null)
+  useRandomBounce(canvas, '.tile img')
+
   return (
-    <Canvas className="home">
+    <Canvas ref={canvas} className="home">
       <div className="at folder folder-red" style={{ '--x': 18.4, '--y': 7.2, backgroundImage: `url(${image('icons/folder-red.webp')})` }}>
         <a href="https://www.linkedin.com/in/tofaratiolofin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/Tofarati262" target="_blank" rel="noopener noreferrer">Github</a>
